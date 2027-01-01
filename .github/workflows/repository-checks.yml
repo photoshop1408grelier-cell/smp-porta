@@ -1,0 +1,29 @@
+name: Repository checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  documentation-and-artifacts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate required release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s LICENSE
+          test -s SMPReborn-2.6.3-Paper-26.3.jar
+          test -s SMPReborn-2.6.3-Paper-26.3-Source.zip
+          for file in COMMANDS.md PLAYER-GUIDE.md ADMIN-GUIDE.md CONFIGURATION.md MODULES.md PERMISSIONS.md DATABASE.md INTEGRATIONS.md INSTALLATION.md SECURITY.md TESTING.md CONTRIBUTING.md RELEASE-CHECKLIST.md; do
+            test -s "$file"
+          done
+      - name: Validate source archive ZIP
+        run: unzip -t SMPReborn-2.6.3-Paper-26.3-Source.zip
+      - name: Validate local Markdown links
+        run: python3 scripts/check_markdown_links.py
