@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions should preserve the project's modular architecture, security expectations and compatibility target.
+Thank you for helping improve SMP Reborn.
 
 ## Before changing code
 
@@ -13,6 +13,8 @@ Contributions should preserve the project's modular architecture, security expec
 
 ## Development environment
 
+The source code is distributed in the repository's source ZIP archive. Extract the archive first, then work from the directory containing `pom.xml`.
+
 - Java 25 JDK
 - Apache Maven 3.9+
 - Git
@@ -20,11 +22,13 @@ Contributions should preserve the project's modular architecture, security expec
 
 ## Build and test
 
+From the extracted source project root:
+
 ```bash
 mvn clean verify
 ```
 
-If changing security-sensitive code, also run:
+If changing security-sensitive code, run the audit script from the extracted source project root when it is present:
 
 ```bash
 bash scripts/security-audit.sh src/main
@@ -47,7 +51,7 @@ Paper's official development documentation covers plugin lifecycle, commands, pe
 
 ## Pull request checklist
 
-- [ ] Build succeeds.
+- [ ] Build succeeds from the extracted source project.
 - [ ] Relevant tests pass.
 - [ ] Security audit reviewed where relevant.
 - [ ] Commands documented.
